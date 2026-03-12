@@ -68,7 +68,16 @@ int main (){
 		}
 		
 		printf("client connected!\n");
-		sendHTML(clientSocket,"main.html");
+
+		char receiveBuffer[BUFFER_SIZE] = {0};
+		recv(*clientSocket,receiveBuffer,BUFFER_SIZE,0);
+		char* token = receiveBuffer + 5;
+		char* route = strtok(token," ");
+		printf("%s\n",route);
+		
+
+
+		sendHTML(clientSocket,paser_route(route));
 
 
 		close(*clientSocket);
