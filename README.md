@@ -6,6 +6,7 @@ Este repositório contém um projeto simples de server para fins de estudo. O se
 
 ```
 main.c      # código  fonte do projeto
+make.sh      # arquivo de build
 README.md   # este arquivo
 ```
 
@@ -14,7 +15,7 @@ README.md   # este arquivo
 Rode  da raiz do projeto:
 
 ```sh
-gcc -o simpleserver main.c
+./make.sh
 ```
 
 Isso irá criar o executável `simpleserver`.
