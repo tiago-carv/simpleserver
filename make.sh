@@ -5,7 +5,7 @@ SOURCE="main.c"
 OUTPUT="simpleserver"
 
 # Remove resíduos
-if [ -e /$OUTPUT]; then
+if [ -e $OUTPUT ]; then
 	rm $OUTPUT
 fi
 

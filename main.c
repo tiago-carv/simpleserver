@@ -3,11 +3,33 @@
 #include <sys/socket.h>
 #include<stdio.h>
 #include<stdlib.h>
+#include<string.h>
 #include<unistd.h>
 
 #define PORT 9090
 #define BUFFER_SIZE 1024
 
+void sendHTML(int* sock,const char *file){
+	FILE* html = fopen(file,"r");
+	if(!html){
+		perror("Non existing HTML file!");
+		return;
+	}
+	
+	char buffer[BUFFER_SIZE] = {0};
+	size_t read = 0;
+
+	char *header = "HTTP/1.1 200 OK\r\nContent-Type: text/html\r\n\r\n";
+	send(*sock, header, strlen(header), 0);
+
+	while ((read = fread(buffer,sizeof(buffer[0]),BUFFER_SIZE,html)) > 0)
+	{
+		send(*sock,buffer,read,0);
+	}
+	
+
+	fclose(html);
+}
 
 int main (){
 	
@@ -46,7 +68,9 @@ int main (){
 		}
 		
 		printf("client connected!\n");
-		
+		sendHTML(clientSocket,"main.html");
+
+
 		close(*clientSocket);
 		printf("client disconnected!\n"); 
 		free(clientSocket);
