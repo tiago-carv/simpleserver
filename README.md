@@ -34,11 +34,8 @@ Se executado com sucesso, irá escrever na tela:
 listening on port 9090
 ```
 
-The current implementation does not accept connections (the `while(0)` loop is inactive) and serves only as a starting point for expansion.
 
 ## Notas
 
-- O projeto contém um placeholdee para aceitação de clientes, que no memento está desativado.
+- O projeto contém um placeholder para aceitação de clientes.
 - Voce pode modificar `PORT` ou `BUFFER_SIZE` editando `main.c`.
-
-

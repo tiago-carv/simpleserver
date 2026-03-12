@@ -3,6 +3,7 @@
 #include <sys/socket.h>
 #include<stdio.h>
 #include<stdlib.h>
+#include<unistd.h>
 
 #define PORT 9090
 #define BUFFER_SIZE 1024
@@ -34,17 +35,24 @@ int main (){
 
 	printf("listening on port %d\n", PORT);
 
-	while(0){
+	while(1){
 		struct sockaddr_in clientAddr;
 		socklen_t clientlen = sizeof(clientAddr);
 		int* clientSocket = malloc(sizeof(int));
 		if ((*clientSocket = accept(serverSock, (struct sockaddr*)&clientAddr, &clientlen)) < 0)
 		{
-			perror("could not accept clent!");
+			perror("could not accept client!\n");
 			continue;;
 		}
 		
+		printf("client connected!\n");
+		
+		close(*clientSocket);
+		printf("client disconnected!\n"); 
+		free(clientSocket);
 	}
+
+	close(serverSock);
 
 	return 0;
 }
