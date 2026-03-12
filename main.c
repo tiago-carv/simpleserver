@@ -1,10 +1,10 @@
 #include <arpa/inet.h>
 #include <netinet/in.h>
 #include <sys/socket.h>
-#include<stdio.h>
-#include<stdlib.h>
-#include<string.h>
-#include<unistd.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <unistd.h>
 
 #define PORT 9090
 #define BUFFER_SIZE 1024
@@ -29,6 +29,17 @@ void sendHTML(int* sock,const char *file){
 	
 
 	fclose(html);
+}
+char *paser_route(const char *route){
+	if (strcmp(route,"home") == 0){
+		return "static/index.html";
+	}else if (strcmp(route,"about") == 0){
+		return "static/about.html";
+	}else if (strcmp(route, "favicon") == 0){
+		return "static/bruh.ico";
+	}
+	
+	return "static/notfound.html";
 }
 
 int main (){
