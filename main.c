@@ -8,7 +8,7 @@
 #define BUFFER_SIZE 1024
 
 
-int main(){
+int main (){
 	
 	int serverSock;
 
@@ -38,7 +38,7 @@ int main(){
 		struct sockaddr_in clientAddr;
 		socklen_t clientlen = sizeof(clientAddr);
 		int* clientSocket = malloc(sizeof(int));
-		if (*(clientSocket = accept(serverAddr, (sockaddr*)&clientAddr, &clientlen)) < 0)
+		if ((*clientSocket = accept(serverSock, (struct sockaddr*)&clientAddr, &clientlen)) < 0)
 		{
 			perror("could not accept clent!");
 			continue;;
